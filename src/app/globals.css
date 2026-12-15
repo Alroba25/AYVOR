@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Semantic Adaptive Brand Tokens */
+  --color-ivory: var(--surface-canvas);
+  --color-ivory-light: var(--surface-card);
+  --color-ivory-warm: var(--surface-elevated);
+  --color-stone-subtle: var(--surface-subtle);
+  --color-stone-border: var(--border-main);
+  --color-charcoal: var(--ink-primary);
+  --color-charcoal-deep: var(--ink-deep);
+  --color-charcoal-muted: var(--ink-muted);
+  --color-charcoal-soft: var(--ink-soft);
+  --color-terracotta: #C96A44;
+  --color-terracotta-dark: #AD5533;
+  --color-terracotta-soft: #E5A082;
+  --color-olive: #6B7A57;
+  --color-olive-dark: #546143;
+
+  /* Typography */
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-ui: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Default: AYVOR Ivory Editorial Mode */
+:root {
+  --surface-canvas: #F7F4EC;
+  --surface-card: #FBF9F4;
+  --surface-elevated: #EFEAE0;
+  --surface-subtle: #E5DFD2;
+  --border-main: rgba(43, 43, 39, 0.12);
+  --ink-primary: #2B2B27;
+  --ink-deep: #1E1E1B;
+  --ink-muted: #57564E;
+  --ink-soft: #78766B;
+  --glow-terracotta: rgba(201, 106, 68, 0.22);
+  --grid-line: rgba(43, 43, 39, 0.048);
+  --glass-bg: rgba(251, 249, 244, 0.78);
+  --glass-border: rgba(43, 43, 39, 0.1);
+}
+
+/* Optional Obsidian Charcoal Dark Mode (inspired by alrob3-portfolio) */
+html.dark {
+  --surface-canvas: #121210;
+  --surface-card: #1A1A17;
+  --surface-elevated: #22221E;
+  --surface-subtle: #2C2C27;
+  --border-main: rgba(247, 244, 236, 0.11);
+  --ink-primary: #F7F4EC;
+  --ink-deep: #0B0B0A;
+  --ink-muted: #B8B4A8;
+  --ink-soft: #8C887D;
+  --glow-terracotta: rgba(201, 106, 68, 0.34);
+  --grid-line: rgba(247, 244, 236, 0.045);
+  --glass-bg: rgba(26, 26, 23, 0.72);
+  --glass-border: rgba(247, 244, 236, 0.11);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background-color: rgba(201, 106, 68, 0.28);
+  color: var(--ink-primary);
+}
+
+/* Gradient Terracotta Accent Text */
+.text-gradient-accent {
+  background: linear-gradient(120deg, #C96A44 0%, #E5A082 55%, #C96A44 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural grid background utility */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Refined glass surface (lightweight GPU blur) */
+.surface-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Below-the-fold section rendering optimization */
+.section-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
+/* Soft radial glow helper (replaces heavy blur-3xl GPU passes) */
+.glow-terracotta-radial {
+  background: radial-gradient(circle, rgba(201, 106, 68, 0.2) 0%, rgba(201, 106, 68, 0.06) 42%, transparent 72%);
+}
+
+.glow-olive-radial {
+  background: radial-gradient(circle, rgba(107, 122, 87, 0.18) 0%, rgba(107, 122, 87, 0.05) 42%, transparent 72%);
+}
+
+/* Dual-direction kinetic marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-marquee-slow,
+.animate-marquee-left {
+  animation: marquee-left 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow:hover,
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-slow-delayed {
+  animation: float-slow 6.4s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-float-slow,
+  .animate-float-slow-delayed {
+    animation: none;
+  }
+}
